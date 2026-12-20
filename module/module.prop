@@ -1,0 +1,6 @@
+id=marble_boot_bakasu_susfs
+name=Marble Boot Installer - BakaSU 35341 + SUSFS 2.4.0
+version=v0.4.5-test
+versionCode=12
+author=ddystrn
+description=Boot file picker and guarded after-OTA installer for marble. BakaSU driver 35341 built-in + SUSFS 2.4.0 (December 18 revision). Automatic kernel compatibility checks; no automatic reboot.

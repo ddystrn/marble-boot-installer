@@ -1,0 +1,82 @@
+{
+  "stock_boot_sha256": "d9c64e399e6330f1aedb8fc71ede19fb6bfc9849d8a125cb1e3dc31854fad196",
+  "patched_boot_sha256": "f4231f3c09f73b697e3e26772d5c54c2f3a03b0df112b9880c0a79cb8acfd835",
+  "kernel_sha256": "fc71f8c632c56037c2e18763399eb24c886070354886ecf177e89d4a0420d4c3",
+  "kernel_source_commit": "eff4b40407a1b6f1b1ab84554cbb540bcb495175",
+  "bakasu_commit": "5a0e8dd6cbfe62690d8060a3c3e98d35fe686eac",
+  "bakasu_driver_version": 35341,
+  "susfs_commit": "6f9968f20f0afa11a21f40ed159262c3b3881c73",
+  "lz4_source": {
+    "upstream": "https://github.com/lz4/lz4",
+    "tag": "v1.10.0",
+    "commit": "ebb370ca83af193212df4dcbadcc5d87bc0de2f0",
+    "files": {
+      "lz4.c": "9396f7de527bc8435de9c7569fb7998e56545a84b4f3c2d808c0235c01774539",
+      "lz4.h": "26b82efc53d1570f3b54eef02e9c4764c1ad374ff03cac04e2ced5ea4d4c552f",
+      "LICENSE": "8b58c446121a109ccf32edc094bba3010a3d85e4ee3702950db55e4d3e87736c"
+    }
+  },
+  "native_source_sha256": "3689c6c0ca24a2d17cffa85deee129e20d0f5ef1ac3038f57ae2ea6fc3f9fabe",
+  "compatibility_patches_sha256": {
+    "common-integration.patch": "3b8e0d8ced84a2abfdb42bd042800318c8dd1ac2b0b9c1465e60cd90ab3f5665",
+    "bakasu-compat.patch": "dd208f6c0f040af15e332bfa364be0e4bfa63175971b358449bfa5127599eddf"
+  },
+  "kernel_verification": {
+    "kernel_source_commit": "eff4b40407a1b6f1b1ab84554cbb540bcb495175",
+    "bakasu_commit": "5a0e8dd6cbfe62690d8060a3c3e98d35fe686eac",
+    "bakasu_tag": "v1.0.0",
+    "bakasu_driver_version": 35341,
+    "bakasu_stable_tag_used": true,
+    "susfs_commit": "6f9968f20f0afa11a21f40ed159262c3b3881c73",
+    "susfs_version": "v2.4.0",
+    "stock_boot_sha256": "d9c64e399e6330f1aedb8fc71ede19fb6bfc9849d8a125cb1e3dc31854fad196",
+    "patched_boot_sha256": "f4231f3c09f73b697e3e26772d5c54c2f3a03b0df112b9880c0a79cb8acfd835",
+    "kernel_sha256": "fc71f8c632c56037c2e18763399eb24c886070354886ecf177e89d4a0420d4c3",
+    "kernel_bytes": 45503604,
+    "boot_bytes": 201326592,
+    "config_retained_except_removed_toolkit_option": true,
+    "removed_obsolete_config_option": "# CONFIG_KSU_TOOLKIT_SUPPORT is not set",
+    "preserved_exported_symbol_crcs": 14609,
+    "kernel_release_unchanged": true,
+    "changed_common_files": [
+      "scripts/kallsyms.c"
+    ],
+    "updated_susfs_files": [
+      "fs/susfs.c"
+    ],
+    "susfs_headers_unchanged": true,
+    "bakasu_uapi_matches_pinned_source": true,
+    "latest_susfs_common_patch_verified": true,
+    "changed_susfs_symbol_filter_list_verified": true,
+    "compile_time_symbol_filter_selfcheck_passed": true,
+    "susfs_type_hash_collision_checks_verified": true,
+    "susfs_isolated_process_fix_verified": true,
+    "bakasu_sucompat_uses_nonrefcounted_current_cred": true,
+    "bakasu_local_allow_rule_guard_retained": true,
+    "ramdisk_and_boot_settings_preserved": true,
+    "avb_validation_and_idempotence": true,
+    "previous_35306_patched_image_rejected": true,
+    "december_1_fixture": {
+      "stock_boot_sha256": "bb7e4f863a033e3286bf3fbe74470f6de2d259ab1ddb7e063de92edb29904623",
+      "patched_boot_sha256": "c4bfae4ee6b9293d56644f578823e8dc1c96e499932784180b217c14a74489ea",
+      "candidate": "boot-marble-lineage24-20261201-bakasu35341-susfs240-test.img",
+      "stock_repack_and_idempotence": true,
+      "previous_patched_input_rejected": true,
+      "ramdisk_and_boot_settings_preserved": true,
+      "file_only_pc_test": true
+    },
+    "device_boot_tested": false,
+    "after_ota_tested": false,
+    "phone_written_or_rebooted": false
+  },
+  "ndk_version": "r27c",
+  "notes": [
+    "BakaSU driver 35341 is built from official stable upstream v1.0.0; SUSFS remains 2.4.0 at the December 18 revision.",
+    "Kernel sources, config, integration patches, and verification are in ../marble-susfs240-bakasu35341/.",
+    "No kernel compilation or private device configuration is included.",
+    "Input images are checked automatically; no release-date/SHA-256 allowlist.",
+    "Kernel source release and configuration must match the bundled kernel's baseline.",
+    "AVB algorithm NONE only; authentication is never silently stripped.",
+    "Local testing only; obtain full corresponding modified kernel source before redistribution."
+  ]
+}

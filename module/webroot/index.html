@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-US">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- The native BakaSU bridge delivers callbacks using javascript: URLs. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self'">
+<title>Marble Boot Installer</title>
+<link rel="stylesheet" href="style.css">
+<main>
+  <h1>Marble Boot Installer</h1>
+  <p class="muted">BakaSU driver 35341 + SUSFS 2.4.0 (Dec 18 revision) · v0.4.5-test</p>
+  <section>
+    <h2>Patch file boot.img</h2>
+    <p>Save <code>boot-patched.img</code> in the same folder. Existing files are not overwritten.</p>
+    <button id="choose">Choose boot.img</button>
+    <p id="selection" class="muted" hidden></p>
+  </section>
+  <section>
+    <h2>Install after OTA</h2>
+    <p>Use after the update finishes, before rebooting. The module checks kernel compatibility and backs up both boot slots.</p>
+    <p class="muted">OTA images and backups: <code>/sdcard/MarbleBootInstaller/</code>. Copy them to your PC before rebooting.</p>
+    <label><input id="consent" type="checkbox"> I have a working PC recovery image.</label>
+    <button id="install">Install to OTA slot</button>
+    <button id="reboot" hidden disabled>Reboot</button>
+  </section>
+  <p id="message" role="status" aria-live="polite">No automatic reboot. Incompatible kernels are rejected.</p>
+  <progress id="progress" aria-label="Operation in progress" hidden></progress>
+  <details id="details"><summary>Log</summary><pre id="log">No operations yet.</pre></details>
+</main>
+<dialog id="picker" aria-labelledby="picker-title">
+  <h2 id="picker-title">Choose boot.img</h2>
+  <p id="folder" class="muted"></p>
+  <div class="navigation"><button id="up">Up</button><button id="cancel">Cancel</button></div>
+  <p id="picker-error" role="alert"></p>
+  <div id="files"></div>
+</dialog>
+<script src="app.js"></script>
+</html>

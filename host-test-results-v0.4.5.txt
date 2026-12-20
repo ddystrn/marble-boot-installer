@@ -1,0 +1,52 @@
+test_already_bundled_kernel_is_idempotent (tests.test_installer.InstallerTests.test_already_bundled_kernel_is_idempotent) ... ok
+test_already_patched_ota_target_is_not_written_again (tests.test_installer.InstallerTests.test_already_patched_ota_target_is_not_written_again) ... ok
+test_changed_target_after_preparation_rejected (tests.test_installer.InstallerTests.test_changed_target_after_preparation_rejected) ... ok
+test_corrupt_candidate_does_not_open_target_for_writing (tests.test_installer.InstallerTests.test_corrupt_candidate_does_not_open_target_for_writing) ... ok
+test_damaged_hash_and_out_of_range_footer_rejected (tests.test_installer.InstallerTests.test_damaged_hash_and_out_of_range_footer_rejected) ... ok
+test_december_1_stock_repack_and_previous_35285_rejection (tests.test_installer.InstallerTests.test_december_1_stock_repack_and_previous_35285_rejection) ... ok
+test_earlier_compatible_image_is_not_restricted_by_date (tests.test_installer.InstallerTests.test_earlier_compatible_image_is_not_restricted_by_date) ... ok
+test_exact_repack (tests.test_installer.InstallerTests.test_exact_repack) ... ok
+test_existing_output_not_overwritten (tests.test_installer.InstallerTests.test_existing_output_not_overwritten) ... ok
+test_flash_success_changes_only_target_and_restores_readonly (tests.test_installer.InstallerTests.test_flash_success_changes_only_target_and_restores_readonly) ... ok
+test_full_file_patch_leaves_no_private_or_shared_work_images (tests.test_installer.InstallerTests.test_full_file_patch_leaves_no_private_or_shared_work_images) ... ok
+test_full_ota_failure_restores_target_and_never_offers_reboot (tests.test_installer.InstallerTests.test_full_ota_failure_restores_target_and_never_offers_reboot) ... ok
+test_full_ota_shared_backups_and_explicit_reboot (tests.test_installer.InstallerTests.test_full_ota_shared_backups_and_explicit_reboot) ... ok
+test_future_metadata_is_accepted_and_preserved (tests.test_installer.InstallerTests.test_future_metadata_is_accepted_and_preserved) ... ok
+test_gzip_ramdisk_rejects_additional_data (tests.test_installer.InstallerTests.test_gzip_ramdisk_rejects_additional_data) ... ok
+test_incompatible_kernel_and_config_are_rejected (tests.test_installer.InstallerTests.test_incompatible_kernel_and_config_are_rejected) ... ok
+test_installed_checksums_survive_customize_cleanup_and_detect_damage (tests.test_installer.InstallerTests.test_installed_checksums_survive_customize_cleanup_and_detect_damage) ... ok
+test_invalid_and_truncated_inputs_rejected (tests.test_installer.InstallerTests.test_invalid_and_truncated_inputs_rejected) ... ok
+test_lkm_ramdisk_is_not_combined_with_built_in_root (tests.test_installer.InstallerTests.test_lkm_ramdisk_is_not_combined_with_built_in_root) ... ok
+test_lock_excludes_another_process (tests.test_installer.InstallerTests.test_lock_excludes_another_process) ... ok
+test_missing_postinstall_does_not_write (tests.test_installer.InstallerTests.test_missing_postinstall_does_not_write) ... ok
+test_non_arm64_kernel_is_rejected_even_with_matching_version_text (tests.test_installer.InstallerTests.test_non_arm64_kernel_is_rejected_even_with_matching_version_text) ... ok
+test_original_writable_flag_preserved (tests.test_installer.InstallerTests.test_original_writable_flag_preserved) ... ok
+test_ota_context_has_no_source_build_date_allowlist (tests.test_installer.InstallerTests.test_ota_context_has_no_source_build_date_allowlist) ... ok
+test_ota_rejections_do_not_write (tests.test_installer.InstallerTests.test_ota_rejections_do_not_write) ... ok
+test_ota_slot_directions_and_no_setters (tests.test_installer.InstallerTests.test_ota_slot_directions_and_no_setters) ... ok
+test_partial_write_and_bad_readback_restore_stock (tests.test_installer.InstallerTests.test_partial_write_and_bad_readback_restore_stock) ... ok
+test_payload_is_susfs_240_and_matches_provenance (tests.test_installer.InstallerTests.test_payload_is_susfs_240_and_matches_provenance) ... ok
+test_picker_and_sibling_export_with_special_filename (tests.test_installer.InstallerTests.test_picker_and_sibling_export_with_special_filename) ... ok
+test_picker_rejects_storage_escape_and_does_not_follow_links (tests.test_installer.InstallerTests.test_picker_rejects_storage_escape_and_does_not_follow_links) ... ok
+test_previous_35285_kernel_is_rejected_without_changing_input (tests.test_installer.InstallerTests.test_previous_35285_kernel_is_rejected_without_changing_input) ... ok
+test_previous_35293_kernel_is_rejected_without_changing_input (tests.test_installer.InstallerTests.test_previous_35293_kernel_is_rejected_without_changing_input) ... ok
+test_previous_35294_kernel_is_rejected_without_changing_input (tests.test_installer.InstallerTests.test_previous_35294_kernel_is_rejected_without_changing_input) ... ok
+test_previous_35306_kernel_is_rejected_without_changing_input (tests.test_installer.InstallerTests.test_previous_35306_kernel_is_rejected_without_changing_input) ... ok
+test_reboot_matches_bakasu_fallback (tests.test_installer.InstallerTests.test_reboot_matches_bakasu_fallback) ... ok
+test_reboot_needs_receipt_and_current_verified_target (tests.test_installer.InstallerTests.test_reboot_needs_receipt_and_current_verified_target) ... ok
+test_reboot_rejects_stale_boot_or_changed_ota (tests.test_installer.InstallerTests.test_reboot_rejects_stale_boot_or_changed_ota) ... ok
+test_repack_preserves_the_callers_selected_path (tests.test_installer.InstallerTests.test_repack_preserves_the_callers_selected_path) ... ok
+test_rollback_failure_is_reported_without_false_success (tests.test_installer.InstallerTests.test_rollback_failure_is_reported_without_false_success) ... ok
+test_run_uses_shared_storage_not_private_state (tests.test_installer.InstallerTests.test_run_uses_shared_storage_not_private_state) ... ok
+test_sealed_images_survive_shared_file_changes_and_reject_writes (tests.test_installer.InstallerTests.test_sealed_images_survive_shared_file_changes_and_reject_writes) ... ok
+test_shared_candidate_must_be_exact_repack_not_just_valid_avb (tests.test_installer.InstallerTests.test_shared_candidate_must_be_exact_repack_not_just_valid_avb) ... ok
+test_shared_images_reject_symlinks_and_truncation_before_writer (tests.test_installer.InstallerTests.test_shared_images_reject_symlinks_and_truncation_before_writer) ... ok
+test_shared_storage_symlink_rejected (tests.test_installer.InstallerTests.test_shared_storage_symlink_rejected) ... ok
+test_single_gzip_ramdisk_accepts_only_zero_padding (tests.test_installer.InstallerTests.test_single_gzip_ramdisk_accepts_only_zero_padding) ... ok
+test_write_protection_failure_does_not_write (tests.test_installer.InstallerTests.test_write_protection_failure_does_not_write) ... ok
+test_zip_checksums_permissions_and_no_boot_hooks (tests.test_installer.InstallerTests.test_zip_checksums_permissions_and_no_boot_hooks) ... ok
+
+----------------------------------------------------------------------
+Ran 47 tests in 151.340s
+
+OK

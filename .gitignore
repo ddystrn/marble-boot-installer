@@ -1,0 +1,39 @@
+# Build artifacts
+dist/
+build/
+
+# Payload binaries (rebuild with build.py / verify.py)
+module/payload/kernel
+module/bin/
+
+# Python
+__pycache__/
+*.pyc
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Only the latest version (v0.4.5) is tracked; older logs are local history
+host-test-results-v0.3.*
+host-test-results-v0.4.0*
+host-test-results-v0.4.1*
+host-test-results-v0.4.2*
+host-test-results-v0.4.3*
+host-test-results-v0.4.4*
+verification-v0.3.*
+verification-v0.4.0*
+verification-v0.4.1*
+verification-v0.4.2*
+verification-v0.4.3*
+verification-v0.4.4*
+webui-test-results-v0.3.*
+webui-test-results-v0.4.0*
+webui-test-results-v0.4.1*
+webui-test-results-v0.4.2*
+webui-test-results-v0.4.3*
+webui-test-results-v0.4.4*
+device-file-test-*
+device-module-install-v0.4.4*
