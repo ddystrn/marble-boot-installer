@@ -211,8 +211,11 @@ The 35306/35294/35341 sources, images, and prior ZIPs remain intact. Building
 does not install a module or change/reboot the phone.
 
 Results: **47 host tests and the WebUI mock passed**. Ready ZIP:
-`dist/marble-boot-bakasu-susfs240-v0.4.6.zip` (20,116,198 bytes).
-SHA-256: `b9a0a66d610323ef04b27e8129e124e179a1dfa5c1b152d52c2bc2f2848b841d`.
+`dist/marble-boot-bakasu-susfs240-v0.4.6.zip` (20,116,201 bytes).
+SHA-256: `472bbfd9bef6aa63b4e74874dfbe89cde2e2894b706766bb279d334e4f872f87`.
+Rebuilt December 24 to fix a stale WebUI label (`v0.4.5-test` → `v0.4.6` in
+`webroot/index.html`); payload and kernel are unchanged from the original
+build (sha256 `b9a0a66d...48b841d`, 20,116,198 bytes).
 Only payload (kernel, stock.config, provenance), version labels, and checksum
 manifests changed from v0.4.5.
 See `verification-v0.4.6.json`, `host-test-results-v0.4.6.txt`, and
@@ -269,6 +272,27 @@ bundles 35341 for later use. The December 22 OTA kernel is not what is running;
 the user handles BakaSU/OTA flashing. Evidence is in
 `device-module-install-v0.4.6.json` and
 `../platform-tools/marble-module-v046-wifi-20261224-160604/`.
+
+### v0.4.6 rebuild and reinstall (WebUI label fix) — December 24
+
+The installed WebUI showed a stale `v0.4.5-test` label (a hardcoded string in
+`webroot/index.html`, not bumped during the v0.4.6 build; `module.prop` was
+already correct). The ZIP was rebuilt with `build.py` after fixing the string to
+`v0.4.6` ("Dec 18 revision" is correct and unchanged: the bundled SUSFS 2.4.0
+is the same December 18 revision as v0.4.5). New ZIP: 20,116,201 bytes,
+SHA-256 `472bbfd9bef6aa63b4e74874dfbe89cde2e2894b706766bb279d334e4f872f87`;
+47 host tests passed again. The GitHub pre-release `v0.4.6` asset was replaced
+with the rebuilt ZIP.
+
+The rebuilt module was reinstalled on the phone (module-only, no boot writes,
+no reboot; serial `b183e829`, boot_id unchanged, boot_a hash
+`b42d130e...` unchanged, SELinux Enforcing). Installed v0.4.6/versionCode 13,
+kernel and provenance hashes match the PC, and the WebUI now shows `v0.4.6`.
+WiFi ADB started at `uid=2000` on port `40965`; `adb root` moved adbd to
+`39977` and `adb unroot` restored `uid=2000` on port `43361`. Evidence is in
+`../platform-tools/marble-module-v046-relabel-20261224-161640/` and the old
+ZIP is kept at `/tmp/opencode/marble-v0.4.6-pre-label-fix.zip` (sha256
+`b9a0a66d...48b841d`).
 
 The boot installer does not replace BRENE, its `ksu_susfs` binary, persisted
 SUSFS configuration, root profiles, or Storage Isolation rules. The optional

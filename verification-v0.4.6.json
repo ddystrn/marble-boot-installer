@@ -2,8 +2,8 @@
   "version": "v0.4.6",
   "versionCode": 13,
   "zip": "dist/marble-boot-bakasu-susfs240-v0.4.6.zip",
-  "bytes": 20116198,
-  "sha256": "b9a0a66d610323ef04b27e8129e124e179a1dfa5c1b152d52c2bc2f2848b841d",
+  "bytes": 20116201,
+  "sha256": "472bbfd9bef6aa63b4e74874dfbe89cde2e2894b706766bb279d334e4f872f87",
   "bakasu_commit": "5a0e8dd6cbfe62690d8060a3c3e98d35fe686eac",
   "bakasu_tag": "v1.0.0",
   "bakasu_driver_version": 35341,
@@ -80,5 +80,6 @@
     "The fs/stat.c integration conflict was resolved keeping both the upstream error check and the SUSFS kstat bypass; both labels remain reachable.",
     "No installation, flash, reboot, or on-device test of v0.4.6 was performed; the phone still runs the previously installed v0.4.5 module and BakaSU 35306 kernel.",
     "Installing this module ZIP alone does not activate the new kernel; the patched boot image must be flashed deliberately after a successful OTA install."
-  ]
+  ],
+  "rebuild_note": "Rebuilt 2026-12-24: fixed stale WebUI version label v0.4.5-test -> v0.4.6 in webroot/index.html; payload and kernel unchanged. Previous zip sha256 b9a0a66d...48b841d replaced on GitHub pre-release v0.4.6."
 }

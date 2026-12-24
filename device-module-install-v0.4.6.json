@@ -8,7 +8,7 @@
   "module_version_code": 13,
   "module_hot_install_succeeded": true,
   "installed_module_checksums_verified": true,
-  "zip_sha256": "b9a0a66d610323ef04b27e8129e124e179a1dfa5c1b152d52c2bc2f2848b841d",
+  "zip_sha256": "472bbfd9bef6aa63b4e74874dfbe89cde2e2894b706766bb279d334e4f872f87",
   "bundled_kernel_driver_version": 35341,
   "bundled_kernel_sha256": "08effaccdbc937e897bead1710005aa81339fc7d34da216cefac60572c16d903",
   "bundled_susfs_commit": "6f9968f20f0afa11a21f40ed159262c3b3881c73",
@@ -33,19 +33,20 @@
   "adb_shell_uid_after": 2000,
   "adb_root_used_temporarily": true,
   "adb_unroot_restored_shell_uid": true,
-  "existing_klink_tcp_endpoint_at_start": "192.168.1.132:41323",
-  "existing_klink_tcp_endpoint_after": "192.168.1.132:40965",
+  "existing_klink_tcp_endpoint_at_start": "192.168.1.132:40965",
+  "existing_klink_tcp_endpoint_after": "192.168.1.132:43361",
   "klink_container_restarted": false,
   "klink_configuration_changed": false,
   "new_kernel_boot_tested": false,
   "phone_zip": "/sdcard/marble-boot-bakasu-susfs240-v0.4.6.zip",
-  "evidence": "../platform-tools/marble-module-v046-wifi-20261224-160604",
+  "evidence": "../platform-tools/marble-module-v046-relabel-20261224-161640",
   "notes": [
     "Module-only install; no boot partition write, no reboot. The user flashes BakaSU via OTA themselves.",
     "adbd port history: 41323 (start, non-root) -> 40399 (after adb root, found via TCP scan; mDNS empty) -> 40965 (after adb unroot, provided by user).",
-    "Device state changed since the v0.4.5 record: ROM 20261215-NIGHTLY (was 20261208), slot _a (was _b), new boot_id — the phone was rebooted/re-flashed after Dec 21.",
+    "Device state changed since the v0.4.5 record: ROM 20261215-NIGHTLY (was 20261208), slot _a (was _b), new boot_id \u2014 the phone was rebooted/re-flashed after Dec 21.",
     "boot_b hash 18ab01ef... matches the December 22 stock boot SHA in verification-v0.4.6.json; the Dec 22 OTA kernel is not what is running (user handles BakaSU/OTA flashing).",
     "/proc/version shows the user's local BakaSU 35306 build (5.10.269-gki-geff4b40407a1-dirty, Dec 09) while uname -r shows 5.10.269--2-g41212026-ab31856989 (Dec 15); same split as the v0.4.5 preflight, recorded as-is.",
-    "First device install of v0.4.6; the bundled 5.10.276 kernel is not active and its boot has not been tested on any device."
+    "First device install of v0.4.6; the bundled 5.10.276 kernel is not active and its boot has not been tested on any device.",
+    "Reinstall Dec 24 (same day): rebuilt ZIP with WebUI label fix (v0.4.5-test -> v0.4.6 in webroot/index.html); payload/kernel unchanged. GitHub pre-release asset replaced; sdcard /sdcard/marble-boot-bakasu-susfs240-v0.4.6.zip replaced with the rebuilt ZIP. Port history for the reinstall: 40965 (start) -> 39977 (after adb root, user-provided) -> 43361 after adb unroot, verified uid=2000. boot_id and boot_a hash unchanged across the reinstall; module.prop still v0.4.6/versionCode 13."
   ]
 }
