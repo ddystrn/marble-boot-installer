@@ -216,10 +216,11 @@ SHA-256: `b9a0a66d610323ef04b27e8129e124e179a1dfa5c1b152d52c2bc2f2848b841d`.
 Only payload (kernel, stock.config, provenance), version labels, and checksum
 manifests changed from v0.4.5.
 See `verification-v0.4.6.json`, `host-test-results-v0.4.6.txt`, and
-`webui-test-results-v0.4.6.json`. No installation or kernel boot test of
-v0.4.6 was performed; the phone still runs the previously installed v0.4.5
-module and the BakaSU 35306 kernel. Installing this module ZIP alone does not
-activate the new kernel; the patched boot image must be flashed deliberately
+`webui-test-results-v0.4.6.json`. At build time no installation or kernel boot
+test of v0.4.6 had been performed; the phone then still ran the previously
+installed v0.4.5 module and the BakaSU 35306 kernel (v0.4.6 was installed
+module-only on December 24 — see below). Installing this module ZIP alone does
+not activate the new kernel; the patched boot image must be flashed deliberately
 after a successful OTA install.
 
 ### Subsequent v0.4.5 module-only installation — December 21
@@ -243,6 +244,31 @@ The running kernel remains the previously booted BakaSU 35306 build; the new
 module bundles 35341 for later use. Evidence is in
 `device-module-install-v0.4.5.json` and
 `../platform-tools/marble-module-v045-usb-20261221-004428/`.
+
+### Subsequent v0.4.6 module-only installation — December 24
+
+The user connected the phone over WiFi ADB and authorized module-only
+installation; the user flashes BakaSU via OTA themselves. Serial `b183e829` was
+verified; ROM is now `24.0-20261215-NIGHTLY-marble`, slot `_a`, SELinux
+Enforcing (the phone was rebooted/re-flashed since the December 21 record).
+The prior installed v0.4.5 module was backed up and its checksums verified. The
+new ZIP was pushed to `/sdcard/marble-boot-bakasu-susfs240-v0.4.6.zip` with
+matching SHA-256 and installed with `ksud module install`; BakaSU reported
+successful hot installation with no reboot required.
+
+Installed v0.4.6/versionCode 13 and all runtime checksums match the PC package,
+including kernel hash `08effacc...`. Boot ID and both boot-partition hashes are
+unchanged before/after; no flash or reboot occurred. WiFi ADB initially was
+`uid=2000` on port `41323`; `adb root` was used temporarily for installation
+and moved adbd to port `40399` (found via a TCP scan; mDNS was empty), and
+`adb unroot` restored `uid=2000` on port `40965`. The container/config was not
+changed.
+
+The running kernel remains the user's local BakaSU 35306 build; the new module
+bundles 35341 for later use. The December 22 OTA kernel is not what is running;
+the user handles BakaSU/OTA flashing. Evidence is in
+`device-module-install-v0.4.6.json` and
+`../platform-tools/marble-module-v046-wifi-20261224-160604/`.
 
 The boot installer does not replace BRENE, its `ksu_susfs` binary, persisted
 SUSFS configuration, root profiles, or Storage Isolation rules. The optional
