@@ -9,11 +9,11 @@ import zipfile
 import zlib
 
 ROOT = Path(__file__).resolve().parent
-STOCK = ROOT.parent / "platform-tools/run-tEBgAQ4C/boot-input.img"
-PATCHED = ROOT.parent / "marble-susfs240-bakasu35341/boot-marble-lineage24-20261124-bakasu35341-susfs240-test.img"
-STOCK_SHA = "d9c64e399e6330f1aedb8fc71ede19fb6bfc9849d8a125cb1e3dc31854fad196"
-PATCHED_SHA = "f4231f3c09f73b697e3e26772d5c54c2f3a03b0df112b9880c0a79cb8acfd835"
-KERNEL_SHA = "fc71f8c632c56037c2e18763399eb24c886070354886ecf177e89d4a0420d4c3"
+STOCK = ROOT.parent / "platform-tools/dec22-ota-20261222/boot-input.img"
+PATCHED = ROOT.parent / "marble-susfs240-bakasu35341-dec22/boot-marble-lineage24-20261222-bakasu35341-susfs240-test.img"
+STOCK_SHA = "18ab01efad3a489adeaa17ca9499cf9cd3792f7f31b74e758c4ade8bbe4a44ba"
+PATCHED_SHA = "a2c8369d0530269302355acf1500c43e3986aa34f9a181afd02a1edbf64b65e1"
+KERNEL_SHA = "08effaccdbc937e897bead1710005aa81339fc7d34da216cefac60572c16d903"
 SIZE = 201326592
 NDK = Path("/home/ddy/build/opencode-home/android-ndk/android-ndk-r27c")
 
@@ -23,13 +23,13 @@ def digest(data):
 
 
 def main():
-    artifacts = ROOT.parent / "marble-susfs240-bakasu35341"
+    artifacts = ROOT.parent / "marble-susfs240-bakasu35341-dec22"
     verification = json.loads((artifacts / "verification.json").read_text())
     assert verification["bakasu_driver_version"] == 35341
     assert verification["bakasu_commit"] == "5a0e8dd6cbfe62690d8060a3c3e98d35fe686eac"
     assert verification["susfs_commit"] == "6f9968f20f0afa11a21f40ed159262c3b3881c73"
-    assert verification["susfs_isolated_process_fix_verified"]
-    assert verification["latest_susfs_common_patch_verified"]
+    assert verification["susfs_v2_4_0_guards_verified"]
+    assert verification["susfs_patch_added_lines_present"] == 2804
     assert verification["compile_time_symbol_filter_selfcheck_passed"]
     assert verification["patched_boot_sha256"] == PATCHED_SHA
     assert verification["kernel_sha256"] == KERNEL_SHA
@@ -103,7 +103,7 @@ def main():
     (licenses / "LZ4.txt").write_bytes((vendor / "LICENSE").read_bytes())
     provenance = {
         "stock_boot_sha256": STOCK_SHA, "patched_boot_sha256": PATCHED_SHA,
-        "kernel_sha256": KERNEL_SHA, "kernel_source_commit": "eff4b40407a1b6f1b1ab84554cbb540bcb495175",
+        "kernel_sha256": KERNEL_SHA, "kernel_source_commit": "c8a438af4960ec4e41c6d5f6eb442f5d2d0cd1f0",
         "bakasu_commit": "5a0e8dd6cbfe62690d8060a3c3e98d35fe686eac",
         "bakasu_driver_version": 35341,
         "susfs_commit": "6f9968f20f0afa11a21f40ed159262c3b3881c73",
@@ -113,7 +113,7 @@ def main():
         "kernel_verification": verification,
         "ndk_version": "r27c",
         "notes": ["BakaSU driver 35341 is built from official stable upstream v1.0.0; SUSFS remains 2.4.0 at the December 18 revision.",
-                    "Kernel sources, config, integration patches, and verification are in ../marble-susfs240-bakasu35341/.",
+                    "Kernel sources, config, integration patches, and verification are in ../marble-susfs240-bakasu35341-dec22/.",
                   "No kernel compilation or private device configuration is included.",
                   "Input images are checked automatically; no release-date/SHA-256 allowlist.",
                   "Kernel source release and configuration must match the bundled kernel's baseline.",
@@ -135,10 +135,10 @@ def main():
     files.append(module / "INSTALL_SHA256SUMS")
     dist = ROOT / "dist"
     dist.mkdir(exist_ok=True)
-    target = dist / "marble-boot-bakasu-susfs240-v0.4.5-test.zip"
+    target = dist / "marble-boot-bakasu-susfs240-v0.4.6.zip"
     with zipfile.ZipFile(target, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
         for path in sorted(files):
-            item = zipfile.ZipInfo(path.relative_to(module).as_posix(), (2026, 11, 19, 0, 0, 0))
+            item = zipfile.ZipInfo(path.relative_to(module).as_posix(), (2026, 12, 24, 0, 0, 0))
             item.create_system = 3
             executable = path.suffix == ".sh" or path == binary / "boot-image"
             item.external_attr = (0o100755 if executable else 0o100644) << 16

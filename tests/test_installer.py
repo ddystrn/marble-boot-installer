@@ -15,12 +15,12 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 MODULE = ROOT / "module"
 EVIDENCE = ROOT.parent / "platform-tools/ota-check-20261117-173of9v4"
-STOCK = ROOT.parent / "platform-tools/run-tEBgAQ4C/boot-input.img"
-PATCHED = ROOT.parent / "marble-susfs240-bakasu35341/boot-marble-lineage24-20261124-bakasu35341-susfs240-test.img"
+STOCK = ROOT.parent / "platform-tools/dec22-ota-20261222/boot-input.img"
+PATCHED = ROOT.parent / "marble-susfs240-bakasu35341-dec22/boot-marble-lineage24-20261222-bakasu35341-susfs240-test.img"
 OLD = EVIDENCE.parent / "boot-marble-lineage24-bakasu-susfs230.img"
-STOCK_SHA = "d9c64e399e6330f1aedb8fc71ede19fb6bfc9849d8a125cb1e3dc31854fad196"
-PATCHED_SHA = "f4231f3c09f73b697e3e26772d5c54c2f3a03b0df112b9880c0a79cb8acfd835"
-ZIP = ROOT / "dist/marble-boot-bakasu-susfs240-v0.4.5-test.zip"
+STOCK_SHA = "18ab01efad3a489adeaa17ca9499cf9cd3792f7f31b74e758c4ade8bbe4a44ba"
+PATCHED_SHA = "a2c8369d0530269302355acf1500c43e3986aa34f9a181afd02a1edbf64b65e1"
+ZIP = ROOT / "dist/marble-boot-bakasu-susfs240-v0.4.6.zip"
 PACKER = ROOT / "build/boot-image-host"
 OLD_SHA = "8778c0369725616232266fb9e247624fffb8024faaa6293eafd1f71c4875ca51"
 
@@ -107,13 +107,13 @@ class InstallerTests(unittest.TestCase):
         self.assertEqual(sha(MODULE / "payload/kernel"), provenance["kernel_sha256"])
         self.assertEqual(provenance["susfs_commit"],
                          "6f9968f20f0afa11a21f40ed159262c3b3881c73")
-        self.assertTrue(provenance["kernel_verification"]["susfs_isolated_process_fix_verified"])
-        self.assertTrue(provenance["kernel_verification"]["latest_susfs_common_patch_verified"])
+        self.assertTrue(provenance["kernel_verification"]["susfs_v2_4_0_guards_verified"])
+        self.assertEqual(provenance["kernel_verification"]["susfs_patch_added_lines_present"], 2804)
         self.assertTrue(provenance["kernel_verification"]["compile_time_symbol_filter_selfcheck_passed"])
         self.assertEqual(provenance["bakasu_driver_version"], 35341)
         self.assertEqual(provenance["bakasu_commit"], "5a0e8dd6cbfe62690d8060a3c3e98d35fe686eac")
         self.assertIn(b"v1.0.0-5a0e8dd6-dirty", (MODULE / "payload/kernel").read_bytes())
-        self.assertIn("versionCode=12", (MODULE / "module.prop").read_text())
+        self.assertIn("versionCode=13", (MODULE / "module.prop").read_text())
 
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix="marble-boot-test-", dir="/tmp/opencode")
@@ -221,12 +221,10 @@ class InstallerTests(unittest.TestCase):
         self.assertFalse(output.exists())
         self.assertEqual(sha(previous), previous_sha)
 
-    def test_december_1_stock_repack_and_previous_35285_rejection(self):
+    def test_december_1_images_are_rejected(self):
+        # The Dec-1 OTA is 5.10.269-era; v0.4.6 bundles a 5.10.276 kernel,
+        # so both the stock and previously patched images must be rejected.
         saved = ROOT.parent / "platform-tools/ota-nomount-check-20261202-192355/run-CmrtFgD8"
-        artifacts = ROOT.parent / "marble-susfs240-bakasu35341"
-        verified = json.loads((artifacts/"verification.json").read_text())["december_1_fixture"]
-        candidate = artifacts/verified["candidate"]
-        self.assertEqual(sha(candidate), verified["patched_boot_sha256"])
         for filename, expected in (
             ("boot-input.img", "bb7e4f863a033e3286bf3fbe74470f6de2d259ab1ddb7e063de92edb29904623"),
             ("boot-patched.img", "2c2a6fa9fc39b6f29bfea37541279c08769d173edb38ac403886760ddb92afcd"),
@@ -237,13 +235,9 @@ class InstallerTests(unittest.TestCase):
                 output = self.run/filename
                 result = self.native("patch", source, MODULE/"payload/kernel",
                                      MODULE/"payload/stock.config", output)
-                if filename == "boot-input.img":
-                    self.assertEqual(result.returncode, 0, result.stderr)
-                    self.assertEqual(sha(output), verified["patched_boot_sha256"])
-                else:
-                    self.assertNotEqual(result.returncode, 0)
-                    self.assertIn("Kernel source/release changed", result.stderr)
-                    self.assertFalse(output.exists())
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("Kernel source/release changed", result.stderr)
+                self.assertFalse(output.exists())
                 self.assertEqual(sha(source), expected)
 
     def test_previous_35293_kernel_is_rejected_without_changing_input(self):
@@ -671,7 +665,7 @@ print("SEALED_IMAGES_VERIFIED")
         body = rd + ((len(ramdisk)+4095)//4096)*4096
         _, vb_offset, vb_size = struct.unpack_from(">QQQ", original, len(original)-52)
         vb = bytearray(original[vb_offset:vb_offset+vb_size])
-        vb = vb.replace(b"46fde670a2", b"futuretest")
+        vb = vb.replace(bytes.fromhex("47de01b6c0963719311e"), b"futuretest")
         result = bytearray(len(original))
         result[:4096] = original[:4096]
         struct.pack_into("<II", result, 8, len(kernel), len(ramdisk))
@@ -706,29 +700,22 @@ print("SEALED_IMAGES_VERIFIED")
         check = self.native("check", output, MODULE/"payload/kernel", MODULE/"payload/stock.config")
         self.assertEqual(check.returncode, 0, check.stderr)
 
-    def test_earlier_compatible_image_is_not_restricted_by_date(self):
+    def test_earlier_november_image_is_rejected(self):
+        # Regression: the Nov 5.10.269 stock image was accepted by v0.4.5 but
+        # must be rejected now that the bundled kernel is 5.10.276 (Dec-22 OTA).
         output = self.work/"older-patched.img"
         earlier = EVIDENCE.parent/"boot.img"
         result = self.native("patch", earlier, MODULE/"payload/kernel",
                              MODULE/"payload/stock.config", output)
-        self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertNotEqual(sha(output), OLD_SHA, "The earlier fixture must receive the 2.4.0 kernel")
-        original, patched = earlier.read_bytes(), output.read_bytes()
-        old_ks, old_rs = struct.unpack_from("<II", original, 8)
-        new_ks, new_rs = struct.unpack_from("<II", patched, 8)
-        self.assertEqual(patched[4096:4096+new_ks], (MODULE/"payload/kernel").read_bytes())
-        self.assertEqual(old_rs, new_rs)
-        old_rd = 4096 + ((old_ks+4095)//4096)*4096
-        new_rd = 4096 + ((new_ks+4095)//4096)*4096
-        self.assertEqual(original[old_rd:old_rd+old_rs], patched[new_rd:new_rd+new_rs])
-        check = self.native("check", output, MODULE/"payload/kernel", MODULE/"payload/stock.config")
-        self.assertEqual(check.returncode, 0, check.stderr)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Kernel source/release changed", result.stderr)
+        self.assertFalse(output.exists())
 
     def test_incompatible_kernel_and_config_are_rejected(self):
         image = STOCK.read_bytes()
         ks = struct.unpack_from("<I", image, 8)[0]
-        kernel = image[4096:4096+ks].replace(b"5.10.269-gki-geff4b40407a1",
-                                                  b"5.10.270-gki-geff4b40407a1")
+        kernel = image[4096:4096+ks].replace(b"5.10.276-gki-gc8a438af4960",
+                                                  b"5.10.277-gki-gc8a438af4960")
         incompatible = self.variant("incompatible.img", kernel=kernel)
         result = self.native("patch", incompatible, MODULE/"payload/kernel",
                              MODULE/"payload/stock.config", self.work/"bad-output.img")

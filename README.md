@@ -1,6 +1,6 @@
 # Marble Boot Installer
 
-**v0.4.5-test — BakaSU driver 35341 (stable v1.0.0) + SUSFS 2.4.0 (December 18 revision), POCO F5 / marble, LineageOS 24 / Android 17.**
+**v0.4.6 — BakaSU driver 35341 (stable v1.0.0) + SUSFS 2.4.0 (December 18 revision), rebuilt for the December 22 ROM kernel (Linux 5.10.276), POCO F5 / marble, LineageOS 24 / Android 17.**
 
 A BakaSU module ZIP with a compact, US English WebUI. It does not modify BakaSU
 Manager, use Zygisk, install an LKM, run boot services, or reboot automatically.
@@ -173,50 +173,54 @@ This package is for local testing. Do not redistribute the kernel binary without
 the full corresponding modified kernel source, including local compatibility
 patches, as required by the kernel license.
 
-## Release v0.4.5 — BakaSU 35341 stable / December 18 SUSFS revision
+## Release v0.4.6 — December 22 OTA support (kernel rebuilt from Dec-22 source)
 
-BakaSU is pinned to the official stable tag `v1.0.0`, commit
-`5a0e8dd6cbfe62690d8060a3c3e98d35fe686eac` (December 19). Real history count
-4641 gives `30000 + 700 + 4641 = 35341`; main/beta 35348 is not used.
-SUSFS remains version **2.4.0**, updated to
-`6f9968f20f0afa11a21f40ed159262c3b3881c73` (December 18).
+The December 22 OTA moved the stock kernel from `5.10.269-gki-geff4b40407a1` to
+`5.10.276-gki-gc8a438af4960`. v0.4.5 rejected that boot image with
+"Kernel source/release changed", which is the by-design compatibility gate:
+the bundled BakaSU + SUSFS kernel must be rebuilt from the new ROM kernel
+source, not the check relaxed. This release does exactly that.
 
-The latest SUSFS common patch applies cleanly. Tracked common changes versus
-35306 are limited to `scripts/kallsyms.c`; `fs/susfs.c` is copied from the new
-SUSFS pin, and SUSFS headers remain unchanged. BakaSU 35341 adds UID-policy
-snapshot/event UAPI, SELinux symbol resolution and LOAD_POLICY permission
-handling, tracepoint marker and file-wrapper changes, and ksud rescue/version
-changes. The earlier claim that BakaSU UAPI was unchanged therefore no longer
-applies; the checked BakaSU UAPI matches the pinned source. The
-original-KernelSU integration patch is not blindly applied to BakaSU; its
-sucompat init path still uses non-refcounting `current_cred()`. The local
-`effect == AVTAB_ALLOWED` guard, driver wiring, native helper, gzip fix, file
-export, OTA writer, rollback, and reboot behavior are retained. `olddefconfig`
-only drops the obsolete `CONFIG_KSU_TOOLKIT_SUPPORT` option removed upstream.
-The upstream SUSFS seccomp 6.6 WARN fix is not claimed for this 5.10 kernel.
+The bundled kernel is rebuilt from `LineageOS/android_kernel_xiaomi_sm8450`,
+branch `lineage-24.0`, commit `c8a438af4960ec4e41c6d5f6eb442f5d2d0cd1f0`
+(December 10; the old `eff4b40407a1` commit is an ancestor). BakaSU stays
+pinned to the official stable tag `v1.0.0`, commit
+`5a0e8dd6cbfe62690d8060a3c3e98d35fe686eac` (driver 35341; `30000 + 700 + 4641`,
+main/beta 35348 is not used) with the local `AVTAB_ALLOWED` sepolicy guard
+re-applied on top. SUSFS stays pinned to `6f9968f20f0afa11a21f40ed159262c3b3881c73`
+(v2.4.0, December 18 revision).
 
-The prior 35306 compiled output was no longer available, so verification
-checked the unchanged 14,609-symbol exported count and unchanged exported API
-paths rather than diffing every CRC against an old symvers file. Kernel
-release, configuration apart from the removed obsolete option, and checked
-SUSFS headers are preserved. Symbol-filter cases and type-value/collision
-checks pass. Repack/AVB/idempotence checks pass for original November 24 and
-December 1 images, and older patched images are rejected.
+The installer release gate now requires
+`Linux version 5.10.276-gki-gc8a438af4960 (`, and `payload/stock.config` is the
+December 22 embedded IKCFG. `kernel.config` inserts the KSU/SUSFS block before
+`# File systems`; `olddefconfig` reports no change, so the built config equals
+the embedded config byte-for-byte. The `fs/stat.c` integration conflict was
+resolved keeping both the upstream error check and the SUSFS kstat bypass.
+Gzip-fix rejection, file export, OTA writer, rollback, and reboot behavior are
+unchanged; the native helper and installer scripts are byte-identical to v0.4.5.
 
-Sources and verification are separate in `../marble-susfs240-bakasu35341/`.
-The 35306/35294 sources, images, and prior ZIPs remain intact. Building does
-not install a module or change/reboot the phone.
+KMI evidence is count/API-path based: 14,623 exported symbols vs 14,609 in the
+5.10.269 tree (17 upstream additions, 3 upstream removals; no SUSFS or BakaSU
+symbols affected). No CRC baseline symvers exists for the new tree, so this is
+not a per-CRC diff. The November 5.10.269 and December 1 images are rejected by
+design and covered by regression tests; the December 22 stock image repacks to
+the expected candidate.
+
+Sources and verification are separate in `../marble-susfs240-bakasu35341-dec22/`.
+The 35306/35294/35341 sources, images, and prior ZIPs remain intact. Building
+does not install a module or change/reboot the phone.
 
 Results: **47 host tests and the WebUI mock passed**. Ready ZIP:
-`dist/marble-boot-bakasu-susfs240-v0.4.5-test.zip` (20,080,390 bytes).
-SHA-256: `1173360ca4b196d241d39fdafcab71038a3fd5b67ba82a9cbfb64dc6c59cd59`.
-Only payload/provenance, version labels, and checksum manifests changed from
-v0.4.4; the native helper and installer scripts remain byte-identical.
-See `verification-v0.4.5.json`, `host-test-results-v0.4.5.txt`, and
-`webui-test-results-v0.4.5.json`. No installation or kernel boot test of 35341
-was performed. The v0.4.4 module was hot-installed while 35294 was running; the
-user later booted after using the 35306 OTA payload, but assistant verification
-of that boot's driver/partition hashes was not recorded.
+`dist/marble-boot-bakasu-susfs240-v0.4.6.zip` (20,116,198 bytes).
+SHA-256: `b9a0a66d610323ef04b27e8129e124e179a1dfa5c1b152d52c2bc2f2848b841d`.
+Only payload (kernel, stock.config, provenance), version labels, and checksum
+manifests changed from v0.4.5.
+See `verification-v0.4.6.json`, `host-test-results-v0.4.6.txt`, and
+`webui-test-results-v0.4.6.json`. No installation or kernel boot test of
+v0.4.6 was performed; the phone still runs the previously installed v0.4.5
+module and the BakaSU 35306 kernel. Installing this module ZIP alone does not
+activate the new kernel; the patched boot image must be flashed deliberately
+after a successful OTA install.
 
 ### Subsequent v0.4.5 module-only installation — December 21
 

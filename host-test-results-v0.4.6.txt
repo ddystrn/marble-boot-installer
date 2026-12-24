@@ -3,8 +3,8 @@ test_already_patched_ota_target_is_not_written_again (tests.test_installer.Insta
 test_changed_target_after_preparation_rejected (tests.test_installer.InstallerTests.test_changed_target_after_preparation_rejected) ... ok
 test_corrupt_candidate_does_not_open_target_for_writing (tests.test_installer.InstallerTests.test_corrupt_candidate_does_not_open_target_for_writing) ... ok
 test_damaged_hash_and_out_of_range_footer_rejected (tests.test_installer.InstallerTests.test_damaged_hash_and_out_of_range_footer_rejected) ... ok
-test_december_1_stock_repack_and_previous_35285_rejection (tests.test_installer.InstallerTests.test_december_1_stock_repack_and_previous_35285_rejection) ... ok
-test_earlier_compatible_image_is_not_restricted_by_date (tests.test_installer.InstallerTests.test_earlier_compatible_image_is_not_restricted_by_date) ... ok
+test_december_1_images_are_rejected (tests.test_installer.InstallerTests.test_december_1_images_are_rejected) ... ok
+test_earlier_november_image_is_rejected (tests.test_installer.InstallerTests.test_earlier_november_image_is_rejected) ... ok
 test_exact_repack (tests.test_installer.InstallerTests.test_exact_repack) ... ok
 test_existing_output_not_overwritten (tests.test_installer.InstallerTests.test_existing_output_not_overwritten) ... ok
 test_flash_success_changes_only_target_and_restores_readonly (tests.test_installer.InstallerTests.test_flash_success_changes_only_target_and_restores_readonly) ... ok
@@ -47,6 +47,6 @@ test_write_protection_failure_does_not_write (tests.test_installer.InstallerTest
 test_zip_checksums_permissions_and_no_boot_hooks (tests.test_installer.InstallerTests.test_zip_checksums_permissions_and_no_boot_hooks) ... ok
 
 ----------------------------------------------------------------------
-Ran 47 tests in 151.340s
+Ran 47 tests in 144.601s
 
 OK

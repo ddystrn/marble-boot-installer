@@ -26,7 +26,7 @@
 using Bytes = std::vector<uint8_t>;
 constexpr size_t kPartition = 201326592, kPage = 4096;
 constexpr size_t kRamdiskLimit = 32 * 1024 * 1024;
-constexpr char kRelease[] = "Linux version 5.10.269-gki-geff4b40407a1 (";
+constexpr char kRelease[] = "Linux version 5.10.276-gki-gc8a438af4960 (";
 
 void require(bool ok, const std::string& message) {
   if (!ok) throw std::runtime_error(message);
